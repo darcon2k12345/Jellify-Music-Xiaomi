@@ -30,7 +30,7 @@ android {
   compileSdk = 36
   ndkVersion = "29.0.14206865"
   defaultConfig {
-    applicationId = "com.cosmonautical.jellify"
+    applicationId = "com.apple.android.music"
     minSdk = 26
     targetSdk = 36
     versionCode = ((appBuild["buildNumbers"] as Map<*, *>)["android"] as Number).toInt()
