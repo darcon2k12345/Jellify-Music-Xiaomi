@@ -1,5 +1,8 @@
+diff --git a/node_modules/nitro-ui-player/.bun-tag-7b71803b99111c9b b/.bun-tag-7b71803b99111c9b
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
 diff --git a/Package.swift b/Package.swift
-index 290a664..41ff5aa 100644
+index 290a664dcddbdb2f5d6a30a3f659b5f91229e1e7..41ff5aabc4dace154ebca15781fa96e0afefa6e4 100644
 --- a/Package.swift
 +++ b/Package.swift
 @@ -8,6 +8,8 @@ let generated = "nitrogen/generated"
@@ -33,7 +36,7 @@ index 290a664..41ff5aa 100644
        exclude: excludes(in: ".", keeping: swiftSources),
        sources: swiftSources,
 diff --git a/README.md b/README.md
-index 235e116..655e333 100644
+index 235e1167c7862b5056a965466c04f887f5177b98..655e3335f3c3ed6da94d85b4a9fb6f141233b8db 100644
 --- a/README.md
 +++ b/README.md
 @@ -91,7 +91,8 @@ The repository's `nitro-ui/example` is a NitroUI app that plays a playlist with
@@ -54,7 +57,7 @@ index 235e116..655e333 100644
 +- `TrackPlayerCore.kt`: the runtime start goes through nitro-ui-runtime's `HeadlessRuntime`; the headless keep-alive task is a no-op.
  - `PlaylistManager`, `DownloadDatabase`, `DownloadManagerCore`, `TrackItemJson`: `extraPayload` conversion to and from JSON.
 diff --git a/android/nitro-ui.gradle b/android/nitro-ui.gradle
-index 48d0085..41edf89 100644
+index 48d00854b8320d8e80755283ab494899719fe3d3..41edf893028c63b23d3a98594ee4513120494717 100644
 --- a/android/nitro-ui.gradle
 +++ b/android/nitro-ui.gradle
 @@ -3,7 +3,24 @@
@@ -103,7 +106,7 @@ index 48d0085..41edf89 100644
    // WorkManager for background downloads.
    implementation "androidx.work:work-runtime-ktx:2.10.5"
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/HybridAndroidAutoMediaLibrary.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/HybridAndroidAutoMediaLibrary.kt
-index 81cbf7f..ce3cfef 100644
+index 81cbf7ff2deef05888eadf668faa5e61596639ff..ce3cfef7b4a5308f8fb314009fdc2573f6933873 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/HybridAndroidAutoMediaLibrary.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/HybridAndroidAutoMediaLibrary.kt
 @@ -25,6 +25,8 @@ class HybridAndroidAutoMediaLibrary : HybridAndroidAutoMediaLibrarySpec() {
@@ -126,7 +129,7 @@ index 81cbf7f..ce3cfef 100644
  
      companion object : HybridAndroidAutoMediaLibrarySpec.Companion {
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/HybridCast.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/HybridCast.kt
-index ed76dff..16f2d04 100644
+index ed76dff55db72371b7d8683b2ed4c0f3ad00bfae..16f2d04f660549dd7132d58765106460e6c8bc4f 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/HybridCast.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/HybridCast.kt
 @@ -9,6 +9,7 @@ import com.facebook.proguard.annotations.DoNotStrip
@@ -181,7 +184,7 @@ index ed76dff..16f2d04 100644
  
      companion object : HybridCastSpec.Companion {
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/HybridTrackPlayer.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/HybridTrackPlayer.kt
-index f21fdfe..11d671c 100644
+index f21fdfe988d3cb212723fcdbfcb9214458cdaecc..11d671cce12b45b49ea277e9d902d5f3bd742f1e 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/HybridTrackPlayer.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/HybridTrackPlayer.kt
 @@ -181,12 +181,7 @@ class HybridTrackPlayer : HybridTrackPlayerSpec() {
@@ -199,7 +202,7 @@ index f21fdfe..11d671c 100644
          listenerIds += "onAndroidAutoConnectionChange" to id
      }
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerAndroidAuto.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerAndroidAuto.kt
-index 6af7d8a..4f9a3da 100644
+index 6af7d8a03b651d6489fb9bd445fa80e92b5aff6a..4f9a3da17d4aca3cbc697278b5b91006b6378d9f 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerAndroidAuto.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerAndroidAuto.kt
 @@ -2,6 +2,7 @@
@@ -225,7 +228,7 @@ index 6af7d8a..4f9a3da 100644
 +    NitroPlayerMediaBrowserService.rememberRecentTrack(context, mediaId, track)
 +}
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCast.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCast.kt
-index 92fa5ef..24b82c4 100644
+index 92fa5efdafd2e486d859ecebebd28272cfbfeb4e..24b82c48b546f1648890ccacacdb7edf45dfa42b 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCast.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCast.kt
 @@ -3,10 +3,15 @@
@@ -562,7 +565,7 @@ index 92fa5ef..24b82c4 100644
      }
      controller.showCastPicker(activity)
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCore.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCore.kt
-index 6d5e885..9b42054 100644
+index 6d5e885e1abd6411658c620cc4cf414b9cfaf28b..9b420543c2811f3a405a391835fa9e6be1ce9f74 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCore.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerCore.kt
 @@ -27,6 +27,7 @@ import com.margelo.nitro.nitroplayer.media.AudioFocusController
@@ -723,7 +726,7 @@ index 6d5e885..9b42054 100644
  
      fun removeOnNotificationButtonPressListener(id: Long): Boolean = onNotificationButtonPressListeners.remove(id)
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerListener.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerListener.kt
-index f101d06..9099e01 100644
+index f101d06052c1aa93d13c9cd75ce3b512eee2850e..9099e01386e2e6d44c5369a202f22c8056c6402c 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerListener.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerListener.kt
 @@ -32,6 +32,16 @@ internal class TrackPlayerEventListener(
@@ -814,7 +817,7 @@ index f101d06..9099e01 100644
      override fun onAudioSessionIdChanged(audioSessionId: Int) {
          if (audioSessionId != 0) {
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerPlayback.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerPlayback.kt
-index 1a1e795..fdc7744 100644
+index 1a1e795d96f4f9fb7f1205b166b1603b375189bc..fdc774484880feebe08ea3af2734854904140c8f 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerPlayback.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerPlayback.kt
 @@ -3,6 +3,7 @@
@@ -970,7 +973,7 @@ index 1a1e795..fdc7744 100644
  
  suspend fun TrackPlayerCore.setPlayBackSpeed(speed: Double) = withPlayerContext { setPlayBackSpeedOnQueue(speed) }
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueue.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueue.kt
-index 4e439eb..3c9f718 100644
+index 4e439ebb7025efdd6af6c6573d8d0c809e6c80c5..3c9f718b6107790b36b98a3b658414b1a49dfad9 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueue.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueue.kt
 @@ -2,7 +2,6 @@
@@ -998,7 +1001,7 @@ index 4e439eb..3c9f718 100644
          if (track == null) {
              CurrentPlayingType.NOT_PLAYING
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueueBuild.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueueBuild.kt
-index 97cca13..f44aba7 100644
+index 97cca133e5f896e8620450e754c90ab31e499948..f44aba75a1f921719b98ae03a4ab21ba6422e7b1 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueueBuild.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerQueueBuild.kt
 @@ -20,19 +20,30 @@ import com.margelo.nitro.nitroplayer.TrackItem
@@ -1180,7 +1183,7 @@ index 97cca13..f44aba7 100644
      // Register custom HTTP headers (e.g. Authorization) from extraPayload.headers so they are
      // injected into the request for this URL. Applies to remote streams only — see ExoPlayerBuilder.
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerRecovery.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerRecovery.kt
-index 8f4f147..ea646a3 100644
+index 8f4f1475f754e41787d58ca779cf80284ac4932f..ea646a3fe91c53fc82e9d822b6594556622cd43b 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerRecovery.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerRecovery.kt
 @@ -22,6 +22,7 @@ internal fun TrackPlayerCore.handlePlayerError(error: PlaybackException) {
@@ -1192,7 +1195,7 @@ index 8f4f147..ea646a3 100644
      if (error.isConnectivityError() && !isNetworkValidated()) {
          awaitNetworkThenRetry()
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerSetup.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerSetup.kt
-index 1005e94..0499e71 100644
+index 1005e94117ad9c470222a9741dae145ea9b419d2..0499e7137f8593d53f6bbd1673351c36d51315e3 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerSetup.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerSetup.kt
 @@ -24,11 +24,8 @@ internal fun TrackPlayerCore.initFromService(binder: NitroPlayerPlaybackService.
@@ -1210,7 +1213,7 @@ index 1005e94..0499e71 100644
      // The audio session ID is assigned during ExoPlayer construction (in
      // PlaybackService.onCreate), before our listener is attached.
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerTempQueue.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerTempQueue.kt
-index f67cd5f..e594a52 100644
+index f67cd5f5fc70f42854e33d5654d0c2d7345f1ea8..e594a520228c69c3e25120cf3079e3741926a066 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerTempQueue.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerTempQueue.kt
 @@ -67,7 +67,7 @@ internal fun TrackPlayerCore.playNextInternal(trackId: String) {
@@ -1292,7 +1295,7 @@ index f67cd5f..e594a52 100644
 +    }
 +}
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerUrlLoader.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerUrlLoader.kt
-index c9b7df3..f6271e4 100644
+index c9b7df398e24ea03487a6d66f81b6b6e3ba67749..f6271e4117262895debe269db40cf73b2e750565 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerUrlLoader.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/core/TrackPlayerUrlLoader.kt
 @@ -77,11 +77,29 @@ internal fun TrackPlayerCore.updateTracksOnQueue(tracks: List<TrackItem>) {
@@ -1371,7 +1374,7 @@ index c9b7df3..f6271e4 100644
  
  /** Order-preserving dedupe that keeps the last element per key (the counterpart of [distinctBy]). */
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadFileManager.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadFileManager.kt
-index 888c220..ef35aad 100644
+index 888c22024e545445d9987464382a3d30a9fa554d..ef35aad73be9e3cf024024cef919bf97b8f9f0c2 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadFileManager.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadFileManager.kt
 @@ -6,6 +6,7 @@ import android.os.StatFs
@@ -1552,7 +1555,7 @@ index 888c220..ef35aad 100644
      }
  }
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadManagerCore.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadManagerCore.kt
-index 8546242..f1dfba5 100644
+index 8546242fbec070fed2a7aa1e0cf0e3cdf4294acc..f1dfba58d8dd500853edc2168defb44a13ca2d55 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadManagerCore.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadManagerCore.kt
 @@ -127,6 +127,7 @@ class DownloadManagerCore private constructor(
@@ -1679,7 +1682,7 @@ index 8546242..f1dfba5 100644
          val progress =
              DownloadProgress(
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadWorker.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadWorker.kt
-index b790332..0c48362 100644
+index b790332f2b8250d2d03d34e13bc4fd718f5f5afa..0c48362f19b835211a9161b6f06158bb8116c0a0 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadWorker.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/download/DownloadWorker.kt
 @@ -17,7 +17,6 @@ import kotlinx.coroutines.ensureActive
@@ -1759,9 +1762,9 @@ index b790332..0c48362 100644
                  destinationFile.absolutePath
              } catch (e: CancellationException) {
                  // Keep the partial file — pause resumes from this offset via Range;
-diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastBackend.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastBackend.kt
+diff --git a/node_modules/nitro-ui-player/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastBackend.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastBackend.kt
 new file mode 100644
-index 0000000..beb4aa2
+index 0000000000000000000000000000000000000000..beb4aa2816c7401ac0c7488828f742b90b323c54
 --- /dev/null
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastBackend.kt
 @@ -0,0 +1,67 @@
@@ -1832,9 +1835,9 @@ index 0000000..beb4aa2
 +        }
 +    }
 +}
-diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastUnavailable.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastUnavailable.kt
+diff --git a/node_modules/nitro-ui-player/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastUnavailable.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastUnavailable.kt
 new file mode 100644
-index 0000000..8665b09
+index 0000000000000000000000000000000000000000..8665b09d0fb58937ceade2f16864ce4046255531
 --- /dev/null
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/CastUnavailable.kt
 @@ -0,0 +1,58 @@
@@ -1897,7 +1900,7 @@ index 0000000..8665b09
 +    var receiverApplicationId: String? = null
 +}
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaBrowserService.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaBrowserService.kt
-index 5d99a13..ff86b13 100644
+index 5d99a13222f495af0f249a8522d8bf3b5e083392..ff86b135b2c537d2ce72faff4371d321fff7e4c0 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaBrowserService.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaBrowserService.kt
 @@ -24,11 +24,18 @@ import kotlinx.coroutines.launch
@@ -2009,7 +2012,7 @@ index 5d99a13..ff86b13 100644
      private fun MediaItem.hasContent(): Boolean {
          if (mediaType != MediaType.PLAYLIST || playlistId == null) return true
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaLibraryManager.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaLibraryManager.kt
-index d5c57b6..06eb8a6 100644
+index d5c57b6f5f1572e12069ff7e848256288b83c0dd..06eb8a673138b79083f21de633067ec156761c1c 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaLibraryManager.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaLibraryManager.kt
 @@ -46,6 +46,10 @@ class MediaLibraryManager private constructor(
@@ -2024,7 +2027,7 @@ index d5c57b6..06eb8a6 100644
      var searchRequester: ((requestId: String, query: String) -> Unit)? = null
  
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionCallbackFactory.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionCallbackFactory.kt
-index aebc7ae..4f26d18 100644
+index aebc7aef5ec5177b8516ffa3d6a9d0e63dd6142f..4f26d1843c890f35c27a21706bb71d12f0860b33 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionCallbackFactory.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionCallbackFactory.kt
 @@ -19,6 +19,7 @@ import com.google.common.util.concurrent.ListenableFuture
@@ -2069,7 +2072,7 @@ index aebc7ae..4f26d18 100644
                      }
                  }
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionManager.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionManager.kt
-index 775d5c1..3ad5779 100644
+index 775d5c13c8c4b319e31fe950b4e2645d58703170..5ceb2b1db1975ca3d783bd128e625c21fd1b9309 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionManager.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/MediaSessionManager.kt
 @@ -2,6 +2,7 @@ package com.margelo.nitro.nitroplayer.media
@@ -2105,18 +2108,21 @@ index 775d5c1..3ad5779 100644
      /** App-defined button; [icon] is a CommandButton.ICON_* constant. */
      data class SessionButton(
          val action: String,
-@@ -161,6 +173,28 @@ class MediaSessionManager(
+@@ -161,6 +173,31 @@ class MediaSessionManager(
          isPlaying = playing
      }
  
 +    /** Redraws the buttons when the current item or queue changes what previous / next / ±N skip can do. */
 +    fun refreshStandardButtons() {
-+        if (currentStandardButtons() != standardButtons) updateMediaButtonPreferences()
++        if (currentStandardButtons() != standardButtons) {
++            refreshAvailableCommands()
++            updateMediaButtonPreferences()
++        }
 +    }
 +
 +    // Media3 checks preference buttons only against the commands granted to a controller, not
 +    // against what the current item supports, so System UI, Android Auto and WearOS would show
-+    // ±N skip on a live stream and previous/next with nothing to move to unless they're left out.
++    // ±N skip on a live stream unless they're left out.
 +    private fun currentStandardButtons(): StandardButtons {
 +        val player = mediaSession?.player ?: return StandardButtons(previous = false, next = false, skip = false)
 +        val core = trackPlayerCore
@@ -2134,33 +2140,56 @@ index 775d5c1..3ad5779 100644
      fun release() {
          // Service owns the session — just null out our reference
          mediaSession = null
-@@ -168,7 +202,10 @@ class MediaSessionManager(
+@@ -168,9 +205,14 @@ class MediaSessionManager(
  
      private fun updateMediaButtonPreferences() {
          val session = mediaSession ?: return
 -        // Preferences replace Media3's default layout — prev/next must be declared or they vanish.
+-        // Compact only shows BACK / play-pause / FORWARD, so the ±N skips go to OVERFLOW; left in
+-        // the forward slot they push Next out of the compact notification entirely.
 +        val standard = currentStandardButtons()
 +        standardButtons = standard
-+        // Preferences replace Media3's default layout — prev/next must be declared or they vanish,
-+        // and are left out only when they'd do nothing (see currentStandardButtons).
-         // Compact only shows BACK / play-pause / FORWARD, so the ±N skips go to OVERFLOW; left in
-         // the forward slot they push Next out of the compact notification entirely.
++        // Leave SLOT_BACK and SLOT_FORWARD unset so Media3's MediaSessionLegacyStub keeps
++        // standard ACTION_SKIP_TO_PREVIOUS / ACTION_SKIP_TO_NEXT in platform PlaybackState.actions
++        // (declaring custom/preference buttons in SLOT_BACK/SLOT_FORWARD masks those bits out,
++        // greying out prev/next on external controllers like Xiaomi's rear display).
++        // DefaultMediaNotificationProvider still renders Previous/Next from player commands.
++        // Compact only shows BACK / play-pause / FORWARD, so the ±N skips go to OVERFLOW.
          val preserved = session.mediaButtonPreferences.filterNot { it.isManagedButton() || it.sessionCommand != null }
-@@ -194,9 +231,9 @@ class MediaSessionManager(
+         val trackId = currentTrack?.id
+         val trackExtras = Bundle().apply { trackId?.let { putString(EXTRA_BUTTON_TRACK_ID, it) } }
+@@ -194,27 +236,10 @@ class MediaSessionManager(
                      .setSlots(CommandButton.SLOT_OVERFLOW)
                      .build()
              }
 -        session.setMediaButtonPreferences(
 -            listOf(previousTrackButton(), nextTrackButton()) + configured + custom + listOf(skipBackButton(), skipForwardButton()) + preserved,
 -        )
-+        val navigation = listOfNotNull(previousTrackButton().takeIf { standard.previous }, nextTrackButton().takeIf { standard.next })
 +        val skips = if (standard.skip) listOf(skipBackButton(), skipForwardButton()) else emptyList()
-+        session.setMediaButtonPreferences(navigation + configured + custom + skips + preserved)
++        session.setMediaButtonPreferences(configured + custom + skips + preserved)
      }
  
-     private fun previousTrackButton(): CommandButton =
+-    private fun previousTrackButton(): CommandButton =
+-        CommandButton
+-            .Builder(CommandButton.ICON_PREVIOUS)
+-            .setPlayerCommand(Player.COMMAND_SEEK_TO_PREVIOUS)
+-            .setSlots(CommandButton.SLOT_BACK)
+-            .setDisplayName(context.getString(R.string.nitro_player_previous_track))
+-            .build()
+-
+-    private fun nextTrackButton(): CommandButton =
+-        CommandButton
+-            .Builder(CommandButton.ICON_NEXT)
+-            .setPlayerCommand(Player.COMMAND_SEEK_TO_NEXT)
+-            .setSlots(CommandButton.SLOT_FORWARD)
+-            .setDisplayName(context.getString(R.string.nitro_player_next_track))
+-            .build()
+-
+     private fun skipBackButton(): CommandButton =
+         CommandButton
+             .Builder(skipBackIcon(remoteSkipBackwardIntervalMs))
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/NitroCastOptionsProvider.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/NitroCastOptionsProvider.kt
-index e8b0a91..0bac426 100644
+index e8b0a919339bde5f86ced9c67d297098f560dab4..0bac4260125b9b9dd20338e639d6a72c0edcd23d 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/media/NitroCastOptionsProvider.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/NitroCastOptionsProvider.kt
 @@ -24,6 +24,9 @@ class NitroCastOptionsProvider : OptionsProvider {
@@ -2174,7 +2203,7 @@ index e8b0a91..0bac426 100644
  
      override fun getAdditionalSessionProviders(context: Context): List<SessionProvider>? = null
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/media/PlaybackService.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/media/PlaybackService.kt
-index 6202379..72d18a6 100644
+index 62023790ceb248859c394a30ec45e7aa57bd2fe1..934def04f64a1f8b41e068aaf4f9a2da97a80fb4 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/media/PlaybackService.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/media/PlaybackService.kt
 @@ -7,7 +7,6 @@ import android.os.Binder
@@ -2185,15 +2214,18 @@ index 6202379..72d18a6 100644
  import androidx.media3.common.C
  import androidx.media3.common.ForwardingPlayer
  import androidx.media3.common.MediaItem
-@@ -17,7 +16,6 @@ import androidx.media3.exoplayer.ExoPlayer
+@@ -17,8 +16,9 @@ import androidx.media3.exoplayer.ExoPlayer
  import androidx.media3.session.DefaultMediaNotificationProvider
  import androidx.media3.session.MediaSession
  import androidx.media3.session.MediaSessionService
 -import com.google.android.gms.cast.framework.CastContext
  import com.margelo.nitro.nitroplayer.core.NitroPlayerLogger
++import com.margelo.nitro.nitroplayer.core.canSkipToNextOnQueue
++import com.margelo.nitro.nitroplayer.core.canSkipToPreviousOnQueue
  import com.margelo.nitro.nitroplayer.core.checkUpcomingTracksForUrls
  import com.margelo.nitro.nitroplayer.core.TrackPlayerCore
-@@ -65,9 +63,14 @@ class NitroPlayerPlaybackService : MediaSessionService() {
+ import com.margelo.nitro.nitroplayer.core.playFromMediaId
+@@ -65,9 +65,14 @@ class NitroPlayerPlaybackService : MediaSessionService() {
      private var notificationProvider: DefaultMediaNotificationProvider? = null
      private val mainHandler = Handler(Looper.getMainLooper())
  
@@ -2209,7 +2241,7 @@ index 6202379..72d18a6 100644
      @Volatile
      var trackPlayerCore: TrackPlayerCore? = null
  
-@@ -77,7 +80,6 @@ class NitroPlayerPlaybackService : MediaSessionService() {
+@@ -77,7 +82,6 @@ class NitroPlayerPlaybackService : MediaSessionService() {
          val exoPlayer: ExoPlayer get() = player
          val session: MediaSession get() = mediaSession!!
          val handler: Handler get() = mainHandler
@@ -2217,7 +2249,58 @@ index 6202379..72d18a6 100644
      }
  
      private val localBinder = lazy { LocalBinder() }
-@@ -181,32 +183,38 @@ class NitroPlayerPlaybackService : MediaSessionService() {
+@@ -97,6 +101,50 @@ class NitroPlayerPlaybackService : MediaSessionService() {
+         // Route the remote controls through the same logical skips JS uses.
+         sessionPlayer =
+             object : ForwardingPlayer(player) {
++                override fun hasPreviousMediaItem(): Boolean =
++                    trackPlayerCore?.canSkipToPreviousOnQueue() ?: super.hasPreviousMediaItem()
++
++                override fun hasNextMediaItem(): Boolean =
++                    trackPlayerCore?.canSkipToNextOnQueue() ?: super.hasNextMediaItem()
++
++                override fun isCommandAvailable(command: Int): Boolean =
++                    when (command) {
++                        COMMAND_SEEK_TO_PREVIOUS,
++                        COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM,
++                        -> trackPlayerCore?.canSkipToPreviousOnQueue() ?: super.isCommandAvailable(command)
++
++                        COMMAND_SEEK_TO_NEXT,
++                        COMMAND_SEEK_TO_NEXT_MEDIA_ITEM,
++                        -> trackPlayerCore?.canSkipToNextOnQueue() ?: super.isCommandAvailable(command)
++
++                        else -> super.isCommandAvailable(command)
++                    }
++
++                override fun getAvailableCommands(): Player.Commands {
++                    val base = super.getAvailableCommands()
++                    val core = trackPlayerCore ?: return base
++                    val canPrev = core.canSkipToPreviousOnQueue()
++                    val canNext = core.canSkipToNextOnQueue()
++                    return base
++                        .buildUpon()
++                        .apply {
++                            if (canPrev) {
++                                add(COMMAND_SEEK_TO_PREVIOUS)
++                                add(COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM)
++                            } else {
++                                remove(COMMAND_SEEK_TO_PREVIOUS)
++                                remove(COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM)
++                            }
++                            if (canNext) {
++                                add(COMMAND_SEEK_TO_NEXT)
++                                add(COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)
++                            } else {
++                                remove(COMMAND_SEEK_TO_NEXT)
++                                remove(COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)
++                            }
++                        }.build()
++                }
++
+                 override fun seekToPrevious() {
+                     trackPlayerCore?.skipToPreviousOnQueue() ?: super.seekToPrevious()
+                 }
+@@ -181,32 +229,38 @@ class NitroPlayerPlaybackService : MediaSessionService() {
  
      /**
       * Initialize Google Cast. Best-effort: when Google Play services or the Cast
@@ -2280,7 +2363,7 @@ index 6202379..72d18a6 100644
      }
  
      // Content intent for the notification tap — newer Android has no fallback without it
-@@ -265,6 +273,8 @@ class NitroPlayerPlaybackService : MediaSessionService() {
+@@ -265,6 +319,8 @@ class NitroPlayerPlaybackService : MediaSessionService() {
      override fun onDestroy() {
          NitroPlayerLogger.log("PlaybackService") { "onDestroy" }
          if (instance === this) instance = null
@@ -2290,7 +2373,7 @@ index 6202379..72d18a6 100644
          castSessionController?.release()
          castSessionController = null
 diff --git a/android/src/main/java/com/margelo/nitro/nitroplayer/playlist/PlaylistManager.kt b/android/src/main/java/com/margelo/nitro/nitroplayer/playlist/PlaylistManager.kt
-index a33c903..85370a6 100644
+index a33c903e89346363067bb9ac4c5095973be19ac1..85370a61bd530df74bfb0ccd8ec09e13619cd1a1 100644
 --- a/android/src/main/java/com/margelo/nitro/nitroplayer/playlist/PlaylistManager.kt
 +++ b/android/src/main/java/com/margelo/nitro/nitroplayer/playlist/PlaylistManager.kt
 @@ -464,7 +464,8 @@ class PlaylistManager private constructor(
@@ -2332,7 +2415,7 @@ index a33c903..85370a6 100644
 +    }
 +}
 diff --git a/ios/HybridCast.swift b/ios/HybridCast.swift
-index 9453358..e998d03 100644
+index 94533589ac72432fc3371ff33eb3f0ff8e20e6d1..e998d03dd48f7cdb1953594968586238f3d654d5 100644
 --- a/ios/HybridCast.swift
 +++ b/ios/HybridCast.swift
 @@ -12,6 +12,7 @@ import NitroModules
@@ -2367,7 +2450,7 @@ index 9453358..e998d03 100644
    }
  }
 diff --git a/ios/HybridTrackPlayer.swift b/ios/HybridTrackPlayer.swift
-index 9ac7ba1..6bc4585 100644
+index 9ac7ba129d8a694eb7e64ffe5a77b70fcc135d83..6bc45854a6d3c454d9cc6da6b900771c9ab35047 100644
 --- a/ios/HybridTrackPlayer.swift
 +++ b/ios/HybridTrackPlayer.swift
 @@ -117,7 +117,7 @@ final class HybridTrackPlayer: HybridTrackPlayerSpec {
@@ -2380,7 +2463,7 @@ index 9ac7ba1..6bc4585 100644
  
    func getState() throws -> any Promise<PlayerState> {
 diff --git a/ios/core/CastSessionManager.swift b/ios/core/CastSessionManager.swift
-index 0ef7288..55ef62c 100644
+index 0ef728864fbff448d09842bab7a61837ca017ffd..55ef62c6f072a6e241193d3f784465a4fa09e00b 100644
 --- a/ios/core/CastSessionManager.swift
 +++ b/ios/core/CastSessionManager.swift
 @@ -35,6 +35,7 @@ final class CastSessionManager: NSObject {
@@ -2432,7 +2515,7 @@ index 0ef7288..55ef62c 100644
  
      let metadata = GCKMediaMetadata(metadataType: .musicTrack)
 diff --git a/ios/core/TrackPlayerCast.swift b/ios/core/TrackPlayerCast.swift
-index 54c6262..4b7f9f7 100644
+index 54c62623f830f65f4c994f371b73961e3fcc13cd..4b7f9f73d9b64064a5492a68c00ecdf5aa284658 100644
 --- a/ios/core/TrackPlayerCast.swift
 +++ b/ios/core/TrackPlayerCast.swift
 @@ -26,18 +26,22 @@ extension TrackPlayerCore {
@@ -2539,7 +2622,7 @@ index 54c6262..4b7f9f7 100644
    func syncCastQueueAfterCurrent() {
      guard let cast = castManager else { return }
 diff --git a/ios/core/TrackPlayerCore.swift b/ios/core/TrackPlayerCore.swift
-index 91f163a..8476117 100644
+index 91f163a7ea6e30acb9561ec61466dc5f583687ea..84761170be9a6f15b9fddeb5a0c65dca8fe15b6b 100644
 --- a/ios/core/TrackPlayerCore.swift
 +++ b/ios/core/TrackPlayerCore.swift
 @@ -36,6 +36,8 @@ class TrackPlayerCore: NSObject {
@@ -2619,7 +2702,7 @@ index 91f163a..8476117 100644
      onNotificationButtonPressListeners.add(cb)
    }
 diff --git a/ios/core/TrackPlayerListener.swift b/ios/core/TrackPlayerListener.swift
-index d112479..142fe1a 100644
+index d11247955226963b4533a3447a750cd8534306a8..142fe1afef154dbd3db480d80b1724ca56dff5f5 100644
 --- a/ios/core/TrackPlayerListener.swift
 +++ b/ios/core/TrackPlayerListener.swift
 @@ -404,6 +404,8 @@ extension TrackPlayerCore {
@@ -2675,7 +2758,7 @@ index d112479..142fe1a 100644
              NitroPlayerLogger.log("TrackPlayerCore", "   ⏭️ Skipping onChangeTrack emission (index unchanged)")
            }
 diff --git a/ios/core/TrackPlayerPlayback.swift b/ios/core/TrackPlayerPlayback.swift
-index 288cf2e..0960234 100644
+index 288cf2e131c6f2501d3ed61facff0d56b0ea60ec..09602340598389de9d93b1637c71a9abdef2e980 100644
 --- a/ios/core/TrackPlayerPlayback.swift
 +++ b/ios/core/TrackPlayerPlayback.swift
 @@ -300,6 +300,7 @@ extension TrackPlayerCore {
@@ -2714,7 +2797,7 @@ index 288cf2e..0960234 100644
        // lock screen's elapsed time resets too; a bare seek left it counting from the old position.
        seekInternal(position: 0)
 diff --git a/ios/core/TrackPlayerQueue.swift b/ios/core/TrackPlayerQueue.swift
-index 34f0e46..714c3fe 100644
+index 34f0e464b25832bdf39e4bc2daf532f34da64948..714c3fe2ced158168a281ca37c7c4f9e74167bc7 100644
 --- a/ios/core/TrackPlayerQueue.swift
 +++ b/ios/core/TrackPlayerQueue.swift
 @@ -15,7 +15,9 @@ extension TrackPlayerCore {
@@ -2745,7 +2828,7 @@ index 34f0e46..714c3fe 100644
        return true
      }
 diff --git a/ios/core/TrackPlayerUrlLoader.swift b/ios/core/TrackPlayerUrlLoader.swift
-index ec788f4..354a730 100644
+index ec788f49992616c153d18c86afaf9f910d6fe482..354a730dfe0aed3a0fbf2f1cd7029487aa79a4a7 100644
 --- a/ios/core/TrackPlayerUrlLoader.swift
 +++ b/ios/core/TrackPlayerUrlLoader.swift
 @@ -134,6 +134,12 @@ extension TrackPlayerCore {
@@ -2801,7 +2884,7 @@ index ec788f4..354a730 100644
  }
  
 diff --git a/ios/download/DownloadManagerCore.swift b/ios/download/DownloadManagerCore.swift
-index f54d51f..30e55cb 100644
+index f54d51f6d062deeb83a9f9cd95287e1b197c5403..30e55cb160f1265a4b6f35a4a24245f926906ed0 100644
 --- a/ios/download/DownloadManagerCore.swift
 +++ b/ios/download/DownloadManagerCore.swift
 @@ -7,6 +7,7 @@
@@ -3246,7 +3329,7 @@ index f54d51f..30e55cb 100644
        } else {
          self.notifyStateChange(
 diff --git a/ios/media/MediaSessionManager.swift b/ios/media/MediaSessionManager.swift
-index e224d7d..b5334d6 100644
+index e224d7dd14cfef47e1d47f4524f0847084d9bc0e..b5334d6a597d5f0ea44c332c3aca670fa7d411f6 100644
 --- a/ios/media/MediaSessionManager.swift
 +++ b/ios/media/MediaSessionManager.swift
 @@ -425,19 +425,29 @@ class MediaSessionManager {
@@ -3340,7 +3423,7 @@ index e224d7d..b5334d6 100644
      commandCenter.changePlaybackPositionCommand.isEnabled = hasCurrentTrack && hasDuration
  
 diff --git a/ios/playlist/PlaylistManager.swift b/ios/playlist/PlaylistManager.swift
-index cea8bfd..5d8e1cd 100644
+index cea8bfd259c1cbf86e748c82ffc32e2b6bdecc44..5d8e1cdf7c5d9a55953eed24cf75651ab4d8c4ef 100644
 --- a/ios/playlist/PlaylistManager.swift
 +++ b/ios/playlist/PlaylistManager.swift
 @@ -177,8 +177,10 @@ class PlaylistManager {
@@ -3357,7 +3440,7 @@ index cea8bfd..5d8e1cd 100644
  
      return true
 diff --git a/nitrogen/generated/android/NitroPlayer+autolinking.cmake b/nitrogen/generated/android/NitroPlayer+autolinking.cmake
-index 454cfc3..c683725 100644
+index 454cfc3c84f1d4949bb373f4ecbc3bd18fe9f2c1..c683725763cf3cf8b5bebb0772d4711f4c0c081f 100644
 --- a/nitrogen/generated/android/NitroPlayer+autolinking.cmake
 +++ b/nitrogen/generated/android/NitroPlayer+autolinking.cmake
 @@ -34,6 +34,7 @@ target_sources(NitroPlayer PRIVATE
@@ -3369,7 +3452,7 @@ index 454cfc3..c683725 100644
    "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JCallback_void_std__vector_TrackItem__std__vector_TrackItem_.cpp"
    "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JCarPlayButton.cpp"
 diff --git a/nitrogen/generated/android/NitroPlayerOnLoad.cpp b/nitrogen/generated/android/NitroPlayerOnLoad.cpp
-index 9a94752..f9a7e46 100644
+index 9a947526fbe6dedf584c584563cd44b8b05c7b19..f9a7e468c942a4341c1c8f62201964a5f3edda0e 100644
 --- a/nitrogen/generated/android/NitroPlayerOnLoad.cpp
 +++ b/nitrogen/generated/android/NitroPlayerOnLoad.cpp
 @@ -14,6 +14,7 @@
@@ -3388,9 +3471,9 @@ index 9a94752..f9a7e46 100644
      margelo::nitro::nitroplayer::JHybridDownloadManagerSpec::CxxPart::registerNatives();
      margelo::nitro::nitroplayer::JCallback_void_DownloadProgress::registerNatives();
      margelo::nitro::nitroplayer::JCallback_void_std__string_std__string_DownloadState_std__optional_DownloadError_::registerNatives();
-diff --git a/nitrogen/generated/android/c++/JCallback_void_std__vector_TrackItem_.cpp b/nitrogen/generated/android/c++/JCallback_void_std__vector_TrackItem_.cpp
+diff --git a/node_modules/nitro-ui-player/nitrogen/generated/android/c++/JCallback_void_std__vector_TrackItem_.cpp b/nitrogen/generated/android/c++/JCallback_void_std__vector_TrackItem_.cpp
 new file mode 100644
-index 0000000..b88f031
+index 0000000000000000000000000000000000000000..b88f0311bb85760e60c9e447c2004d79a2682216
 --- /dev/null
 +++ b/nitrogen/generated/android/c++/JCallback_void_std__vector_TrackItem_.cpp
 @@ -0,0 +1,57 @@
@@ -3452,7 +3535,7 @@ index 0000000..b88f031
 +
 +} // namespace margelo::nitro::nitroplayer
 diff --git a/nitrogen/generated/android/c++/JHybridCastSpec.cpp b/nitrogen/generated/android/c++/JHybridCastSpec.cpp
-index 4f9591d..448af76 100644
+index 4f9591df6eeadc3fb9917aa7a9dcbc78de91c7b2..448af7665105901eaff463863495ebe5268044ad 100644
 --- a/nitrogen/generated/android/c++/JHybridCastSpec.cpp
 +++ b/nitrogen/generated/android/c++/JHybridCastSpec.cpp
 @@ -21,6 +21,12 @@
@@ -3492,9 +3575,9 @@ index 4f9591d..448af76 100644
 +  }
  
  } // namespace margelo::nitro::nitroplayer
-diff --git a/nitrogen/generated/android/c++/include/NitroPlayer/private/JCallback_void_std__vector_TrackItem_.hpp b/nitrogen/generated/android/c++/include/NitroPlayer/private/JCallback_void_std__vector_TrackItem_.hpp
+diff --git a/node_modules/nitro-ui-player/nitrogen/generated/android/c++/include/NitroPlayer/private/JCallback_void_std__vector_TrackItem_.hpp b/nitrogen/generated/android/c++/include/NitroPlayer/private/JCallback_void_std__vector_TrackItem_.hpp
 new file mode 100644
-index 0000000..1fe4a5b
+index 0000000000000000000000000000000000000000..1fe4a5bce6f26fe5ec57ce3ed07455e8eaa235bd
 --- /dev/null
 +++ b/nitrogen/generated/android/c++/include/NitroPlayer/private/JCallback_void_std__vector_TrackItem_.hpp
 @@ -0,0 +1,56 @@
@@ -3555,7 +3638,7 @@ index 0000000..1fe4a5b
 +
 +} // namespace margelo::nitro::nitroplayer
 diff --git a/nitrogen/generated/android/c++/include/NitroPlayer/private/JHybridCastSpec.hpp b/nitrogen/generated/android/c++/include/NitroPlayer/private/JHybridCastSpec.hpp
-index c8ca292..05c7987 100644
+index c8ca292fdec74dce19e2a60962620c155440b791..05c798777d7167275e1c2d216b4d9610e4f373ee 100644
 --- a/nitrogen/generated/android/c++/include/NitroPlayer/private/JHybridCastSpec.hpp
 +++ b/nitrogen/generated/android/c++/include/NitroPlayer/private/JHybridCastSpec.hpp
 @@ -27,6 +27,12 @@
@@ -3580,9 +3663,9 @@ index c8ca292..05c7987 100644
  
    public:
      // Constructor and static members
-diff --git a/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/Callback_void_std__vector_TrackItem_.kt b/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/Callback_void_std__vector_TrackItem_.kt
+diff --git a/node_modules/nitro-ui-player/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/Callback_void_std__vector_TrackItem_.kt b/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/Callback_void_std__vector_TrackItem_.kt
 new file mode 100644
-index 0000000..ced7f56
+index 0000000000000000000000000000000000000000..ced7f56e58c7b07f453fe23f2ba0e780b7089364
 --- /dev/null
 +++ b/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/Callback_void_std__vector_TrackItem_.kt
 @@ -0,0 +1,69 @@
@@ -3656,7 +3739,7 @@ index 0000000..ced7f56
 +  private external fun callAndForget_cxx(tracks: Array<TrackItem>): Unit
 +}
 diff --git a/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/HybridCastSpec.kt b/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/HybridCastSpec.kt
-index 1eeb89c..ec233b7 100644
+index 1eeb89c5a63f7c86f3dbcca4bf458d2c8efb4696..ec233b7d794d36d2a55402dbaba7a2cf90592a31 100644
 --- a/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/HybridCastSpec.kt
 +++ b/nitrogen/generated/android/kotlin/com/margelo/nitro/nitroplayer/HybridCastSpec.kt
 @@ -61,6 +61,14 @@ abstract class HybridCastSpec: HybridObject() {
@@ -3675,7 +3758,7 @@ index 1eeb89c..ec233b7 100644
    override fun toString(): String {
      return "[HybridObject Cast]"
 diff --git a/nitrogen/generated/apple/NitroPlayer-Swift-Cxx-Bridge.cpp b/nitrogen/generated/apple/NitroPlayer-Swift-Cxx-Bridge.cpp
-index 6eb6606..928542a 100644
+index 6eb6606bbc3bfaf69859b8c501566e035c28c6fe..928542ab1241cd31a0b11cc015310513a23e97d3 100644
 --- a/nitrogen/generated/apple/NitroPlayer-Swift-Cxx-Bridge.cpp
 +++ b/nitrogen/generated/apple/NitroPlayer-Swift-Cxx-Bridge.cpp
 @@ -20,9 +20,10 @@
@@ -3734,7 +3817,7 @@ index 6eb6606..928542a 100644
      return std::make_shared<margelo::nitro::nitroplayer::HybridDownloadManagerSpecSwift>(::NitroPlayer::HybridDownloadManagerSpec_cxx::fromUnsafe(pointer));
    }
 diff --git a/nitrogen/generated/apple/NitroPlayerAppleCxx/include/NitroPlayerAppleCxx/NitroPlayerAppleCxx.h b/nitrogen/generated/apple/NitroPlayerAppleCxx/include/NitroPlayerAppleCxx/NitroPlayerAppleCxx.h
-index fd60b6c..12be577 100644
+index fd60b6c226c4539cab571e81d8a344968b9eef92..12be5774617028c9947b8aece07be5e95093e049 100644
 --- a/nitrogen/generated/apple/NitroPlayerAppleCxx/include/NitroPlayerAppleCxx/NitroPlayerAppleCxx.h
 +++ b/nitrogen/generated/apple/NitroPlayerAppleCxx/include/NitroPlayerAppleCxx/NitroPlayerAppleCxx.h
 @@ -30,15 +30,19 @@ namespace NitroPlayer { class HybridCastSpec_cxx; }
@@ -3782,7 +3865,7 @@ index fd60b6c..12be577 100644
    using std__weak_ptr_margelo__nitro__nitroplayer__HybridDownloadManagerSpec_ = std::weak_ptr<margelo::nitro::nitroplayer::HybridDownloadManagerSpecSwift>;
    inline std__weak_ptr_margelo__nitro__nitroplayer__HybridDownloadManagerSpec_ weakify_std__shared_ptr_margelo__nitro__nitroplayer__HybridDownloadManagerSpec_(const std__shared_ptr_margelo__nitro__nitroplayer__HybridDownloadManagerSpec_& value) {
 diff --git a/nitrogen/generated/apple/c++/HybridCastSpecSwift.cpp b/nitrogen/generated/apple/c++/HybridCastSpecSwift.cpp
-index 9479727..803f709 100644
+index 9479727e1e61e90fd7684e5dbc409249e4e36811..803f7092bf702acce9c83f8e2a20e0a22fce287f 100644
 --- a/nitrogen/generated/apple/c++/HybridCastSpecSwift.cpp
 +++ b/nitrogen/generated/apple/c++/HybridCastSpecSwift.cpp
 @@ -84,6 +84,25 @@ namespace margelo::nitro::nitroplayer {
@@ -3820,9 +3903,9 @@ index 9479727..803f709 100644
        clazz.registerHybridConstructor(&HybridCastSpecSwift::constructor);
      });
      return hybridClass;
-diff --git a/nitrogen/generated/apple/c++/Record_swift__String_swift__String-Swift.cpp b/nitrogen/generated/apple/c++/Record_swift__String_swift__String-Swift.cpp
+diff --git a/node_modules/nitro-ui-player/nitrogen/generated/apple/c++/Record_swift__String_swift__String-Swift.cpp b/nitrogen/generated/apple/c++/Record_swift__String_swift__String-Swift.cpp
 new file mode 100644
-index 0000000..48e46e1
+index 0000000000000000000000000000000000000000..48e46e105112b01fb1a9b612187bafc0a635b009
 --- /dev/null
 +++ b/nitrogen/generated/apple/c++/Record_swift__String_swift__String-Swift.cpp
 @@ -0,0 +1,26 @@
@@ -3853,7 +3936,7 @@ index 0000000..48e46e1
 +
 +} // namespace margelo::nitro
 diff --git a/nitrogen/generated/apple/c++/include/NitroPlayer/private/HybridCastSpecSwift.hpp b/nitrogen/generated/apple/c++/include/NitroPlayer/private/HybridCastSpecSwift.hpp
-index 92949a0..f32ed44 100644
+index 92949a0718376a1341ffbf3bf6639018510b0dc4..f32ed44c6f397bbba6a620d09ac6f2f8a143e160 100644
 --- a/nitrogen/generated/apple/c++/include/NitroPlayer/private/HybridCastSpecSwift.hpp
 +++ b/nitrogen/generated/apple/c++/include/NitroPlayer/private/HybridCastSpecSwift.hpp
 @@ -64,6 +64,8 @@ namespace margelo::nitro::nitroplayer {
@@ -3866,7 +3949,7 @@ index 92949a0..f32ed44 100644
      static ::NitroPlayer::HybridCastSpec_cxx constructor();
  
 diff --git a/nitrogen/generated/apple/c++/include/NitroPlayer/private/NitroPlayer-Swift-Cxx-Umbrella.hpp b/nitrogen/generated/apple/c++/include/NitroPlayer/private/NitroPlayer-Swift-Cxx-Umbrella.hpp
-index 35e3ee4..25f5469 100644
+index 35e3ee4630b31b7de37b169e559a23fbb534b468..25f54690c2bc353f28e64e5148dd7d977227956f 100644
 --- a/nitrogen/generated/apple/c++/include/NitroPlayer/private/NitroPlayer-Swift-Cxx-Umbrella.hpp
 +++ b/nitrogen/generated/apple/c++/include/NitroPlayer/private/NitroPlayer-Swift-Cxx-Umbrella.hpp
 @@ -42,10 +42,12 @@
@@ -3891,9 +3974,9 @@ index 35e3ee4..25f5469 100644
  #include <NitroPlayer/private/Variant_NullType_TrackItem-Swift.hpp>
  #include <NitroPlayer/private/TrackPlayerState-Swift.hpp>
  #include <NitroPlayer/private/CurrentPlayingType-Swift.hpp>
-diff --git a/nitrogen/generated/apple/c++/include/NitroPlayer/private/Record_swift__String_swift__String-Swift.hpp b/nitrogen/generated/apple/c++/include/NitroPlayer/private/Record_swift__String_swift__String-Swift.hpp
+diff --git a/node_modules/nitro-ui-player/nitrogen/generated/apple/c++/include/NitroPlayer/private/Record_swift__String_swift__String-Swift.hpp b/nitrogen/generated/apple/c++/include/NitroPlayer/private/Record_swift__String_swift__String-Swift.hpp
 new file mode 100644
-index 0000000..2b43fa5
+index 0000000000000000000000000000000000000000..2b43fa58ca3dfc19192a67dea9cf03cdd7ebd723
 --- /dev/null
 +++ b/nitrogen/generated/apple/c++/include/NitroPlayer/private/Record_swift__String_swift__String-Swift.hpp
 @@ -0,0 +1,23 @@
@@ -3920,9 +4003,9 @@ index 0000000..2b43fa5
 +  };
 +
 +} // namespace margelo::nitro
-diff --git a/nitrogen/generated/apple/swift/Callback_void___NitroPlayer__SwiftContainer_swift__Array___NitroPlayer__TrackItem_.swift b/nitrogen/generated/apple/swift/Callback_void___NitroPlayer__SwiftContainer_swift__Array___NitroPlayer__TrackItem_.swift
+diff --git a/node_modules/nitro-ui-player/nitrogen/generated/apple/swift/Callback_void___NitroPlayer__SwiftContainer_swift__Array___NitroPlayer__TrackItem_.swift b/nitrogen/generated/apple/swift/Callback_void___NitroPlayer__SwiftContainer_swift__Array___NitroPlayer__TrackItem_.swift
 new file mode 100644
-index 0000000..b009ff4
+index 0000000000000000000000000000000000000000..b009ff427671a73596eac5f96fa026eeaf6fffeb
 --- /dev/null
 +++ b/nitrogen/generated/apple/swift/Callback_void___NitroPlayer__SwiftContainer_swift__Array___NitroPlayer__TrackItem_.swift
 @@ -0,0 +1,66 @@
@@ -3993,7 +4076,7 @@ index 0000000..b009ff4
 +  }
 +}
 diff --git a/nitrogen/generated/apple/swift/HybridCastSpec.swift b/nitrogen/generated/apple/swift/HybridCastSpec.swift
-index 5436330..43a9d60 100644
+index 54363309306036aeee6f2d55c33f9c2273033b57..43a9d60fbc0a433edddf9c484fabcdef64df0f94 100644
 --- a/nitrogen/generated/apple/swift/HybridCastSpec.swift
 +++ b/nitrogen/generated/apple/swift/HybridCastSpec.swift
 @@ -23,6 +23,8 @@ public protocol HybridCastSpec_protocol: HybridCastSpec_base, HybridObject {
@@ -4006,7 +4089,7 @@ index 5436330..43a9d60 100644
    // Static Properties
  
 diff --git a/nitrogen/generated/apple/swift/HybridCastSpec_cxx.swift b/nitrogen/generated/apple/swift/HybridCastSpec_cxx.swift
-index b99a2f0..808f4f9 100644
+index b99a2f068d7906044bc53cdb5edafc6cc1eb5269..808f4f9efbfdcef833db8a7ac7449571ceaa521c 100644
 --- a/nitrogen/generated/apple/swift/HybridCastSpec_cxx.swift
 +++ b/nitrogen/generated/apple/swift/HybridCastSpec_cxx.swift
 @@ -201,6 +201,25 @@ public final class HybridCastSpec_cxx {
@@ -4035,9 +4118,9 @@ index b99a2f0..808f4f9 100644
    // Constructor
  
    public class func constructor() -> bridge.Result_void_ {
-diff --git a/nitrogen/generated/apple/swift/Record_swift__String_swift__String.swift b/nitrogen/generated/apple/swift/Record_swift__String_swift__String.swift
+diff --git a/node_modules/nitro-ui-player/nitrogen/generated/apple/swift/Record_swift__String_swift__String.swift b/nitrogen/generated/apple/swift/Record_swift__String_swift__String.swift
 new file mode 100644
-index 0000000..85c34bc
+index 0000000000000000000000000000000000000000..85c34bce3a80caea04f0452b24ce95ec8b2d7e5c
 --- /dev/null
 +++ b/nitrogen/generated/apple/swift/Record_swift__String_swift__String.swift
 @@ -0,0 +1,48 @@
@@ -4090,7 +4173,7 @@ index 0000000..85c34bc
 +  }
 +}
 diff --git a/src/components/CastButton.tsx b/src/components/CastButton.tsx
-index be7a51f..72a16e4 100644
+index be7a51f14c3a2f188ebe59b1438d8d1dae1aa55e..72a16e4b96401070961257a36037cbd337b46948 100644
 --- a/src/components/CastButton.tsx
 +++ b/src/components/CastButton.tsx
 @@ -39,6 +39,9 @@ export interface CastButtonProps {
@@ -4129,7 +4212,7 @@ index be7a51f..72a16e4 100644
    )
  }
 diff --git a/src/specs/Cast.nitro.ts b/src/specs/Cast.nitro.ts
-index e27eb29..20202cc 100644
+index e27eb291fe4f1993933817657a18d8c73c7bf0d3..20202cc26574501d5a2bcc0c3554fdc176f44961 100644
 --- a/src/specs/Cast.nitro.ts
 +++ b/src/specs/Cast.nitro.ts
 @@ -1,5 +1,6 @@
