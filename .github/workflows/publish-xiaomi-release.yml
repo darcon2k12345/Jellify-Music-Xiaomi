@@ -1,32 +1,122 @@
 name: Publish Xiaomi Universal APK Release
 
 on:
+  schedule:
+    # Check Jellify-Music/App daily at 06:00 UTC for new full releases
+    - cron: '0 6 * * *'
   workflow_dispatch:
     inputs:
-      tag:
-        description: 'Release tag (defaults to <version>-xiaomi)'
+      upstream_tag:
+        description: 'Upstream tag to build (blank = latest Jellify-Music/App release; "fork-main" = build this fork main)'
         required: false
         default: ''
+      force:
+        description: 'Rebuild and overwrite release even if <tag>-xiaomi already exists'
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish-xiaomi-release
+  cancel-in-progress: false
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
+  check-upstream:
+    name: Check for new upstream release
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.check.outputs.should_build }}
+      source_repo: ${{ steps.check.outputs.source_repo }}
+      source_ref: ${{ steps.check.outputs.source_ref }}
+      upstream_tag: ${{ steps.check.outputs.upstream_tag }}
+      upstream_url: ${{ steps.check.outputs.upstream_url }}
+      release_tag: ${{ steps.check.outputs.release_tag }}
+    steps:
+      - name: Check upstream release against fork releases
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ github.event.inputs.upstream_tag }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          if [ "$INPUT_TAG" = "fork-main" ]; then
+            VERSION=$(gh api "repos/${{ github.repository }}/contents/package.json?ref=main" --jq '.content' | base64 -d | jq -r '.version')
+            RELEASE_TAG="${VERSION}-xiaomi"
+            echo "Building directly from fork main (${RELEASE_TAG})"
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            echo "source_repo=${{ github.repository }}" >> "$GITHUB_OUTPUT"
+            echo "source_ref=main" >> "$GITHUB_OUTPUT"
+            echo "upstream_tag=${VERSION}" >> "$GITHUB_OUTPUT"
+            echo "upstream_url=https://github.com/Jellify-Music/App/releases/tag/${VERSION}" >> "$GITHUB_OUTPUT"
+            echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if [ -n "$INPUT_TAG" ]; then
+            UPSTREAM_TAG="$INPUT_TAG"
+            UPSTREAM_URL="https://github.com/Jellify-Music/App/releases/tag/${UPSTREAM_TAG}"
+          else
+            # gh release view returns the latest non-prerelease, non-OTA release (e.g. 2.0.0, 2.0.1)
+            UPSTREAM_TAG=$(gh release view -R Jellify-Music/App --json tagName --jq '.tagName')
+            UPSTREAM_URL=$(gh release view -R Jellify-Music/App --json url --jq '.url')
+          fi
+
+          RELEASE_TAG="${UPSTREAM_TAG}-xiaomi"
+          echo "Latest upstream release: ${UPSTREAM_TAG} (${UPSTREAM_URL})"
+          echo "Target fork release tag: ${RELEASE_TAG}"
+
+          if gh release view "$RELEASE_TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            if [ "$FORCE" = "true" ]; then
+              echo "Release ${RELEASE_TAG} already exists, but force=true — rebuilding."
+            else
+              echo "Release ${RELEASE_TAG} already exists — up to date, nothing to do."
+              echo "should_build=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+
+          echo "should_build=true" >> "$GITHUB_OUTPUT"
+          echo "source_repo=Jellify-Music/App" >> "$GITHUB_OUTPUT"
+          echo "source_ref=${UPSTREAM_TAG}" >> "$GITHUB_OUTPUT"
+          echo "upstream_tag=${UPSTREAM_TAG}" >> "$GITHUB_OUTPUT"
+          echo "upstream_url=${UPSTREAM_URL}" >> "$GITHUB_OUTPUT"
+          echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+
   build-and-publish:
-    name: Build & Publish Universal APK
+    name: Build & Publish Universal APK (${{ needs.check-upstream.outputs.release_tag }})
+    needs: check-upstream
+    if: needs.check-upstream.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      UPSTREAM_TAG: ${{ needs.check-upstream.outputs.upstream_tag }}
+      UPSTREAM_URL: ${{ needs.check-upstream.outputs.upstream_url }}
+      RELEASE_TAG: ${{ needs.check-upstream.outputs.release_tag }}
     steps:
-      - name: Checkout
+      - name: Checkout fork scripts
         uses: actions/checkout@v4
+        with:
+          path: fork
+          ref: main
+
+      - name: Checkout target app source (${{ needs.check-upstream.outputs.source_repo }}@${{ needs.check-upstream.outputs.source_ref }})
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ needs.check-upstream.outputs.source_repo }}
+          ref: ${{ needs.check-upstream.outputs.source_ref }}
+          path: app
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version-file: package.json
+          bun-version-file: app/package.json
 
       - name: Setup JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -36,26 +126,46 @@ jobs:
         with:
           python-version: '3.10'
 
+      - name: Detect Android SDK and NDK versions from upstream
+        run: |
+          GRADLE="app/android/app/build.gradle.kts"
+          [ -f "$GRADLE" ] || GRADLE="app/android/app/build.gradle"
+          COMPILE_SDK=$(grep -oE 'compileSdk\s*=?\s*[0-9]+' "$GRADLE" | grep -oE '[0-9]+' | head -n 1 || echo "36")
+          NDK_VERSION=$(grep -oE 'ndkVersion\s*=?\s*"[^"]+"' "$GRADLE" | sed -E 's/.*"([^"]+)"/\1/' | head -n 1 || echo "29.0.14206865")
+          BUILD_TOOLS="${COMPILE_SDK}.0.0"
+          echo "COMPILE_SDK=${COMPILE_SDK}" >> "$GITHUB_ENV"
+          echo "NDK_VERSION=${NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "BUILD_TOOLS=${BUILD_TOOLS}" >> "$GITHUB_ENV"
+          echo "Detected compileSdk=${COMPILE_SDK}, ndkVersion=${NDK_VERSION}, buildTools=${BUILD_TOOLS}"
+
       - name: Install Android SDK components
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.14206865" "cmake;3.22.1"
+          "$SDKMANAGER" \
+            "platforms;android-${COMPILE_SDK}" \
+            "build-tools;${BUILD_TOOLS}" \
+            "ndk;${NDK_VERSION}" \
+            "cmake;3.22.1"
+
+      - name: Apply pre-install Xiaomi patches (applicationId spoof)
+        run: bun fork/scripts/apply-xiaomi-patches.ts --pre-install app
 
       - name: Install dependencies
+        working-directory: app
         run: bun install --frozen-lockfile --backend=copyfile
 
-      - name: Determine version and tag
+      - name: Apply post-install Xiaomi patches (MediaSession rear-display controls)
+        run: bun fork/scripts/apply-xiaomi-patches.ts --post-install app
+
+      - name: Determine app version
+        working-directory: app
         run: |
           VERSION=$(bun -p "require('./package.json').version")
-          TAG="${{ github.event.inputs.tag }}"
-          if [ -z "$TAG" ]; then
-            TAG="${VERSION}-xiaomi"
-          fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
 
       - name: Build universal release APK
+        working-directory: app
         run: |
           ./android/gradlew -p android assembleRelease \
             -x lintVitalRelease -x lintVitalAnalyzeRelease \
@@ -64,10 +174,11 @@ jobs:
 
       - name: Verify and stage universal APK
         run: |
-          APK="android/app/build/outputs/apk/release/app-universal-release.apk"
+          APK="app/android/app/build/outputs/apk/release/app-universal-release.apk"
           test -f "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -E "^(package:|application-label:|native-code:)"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | grep -q "package: name='com.apple.android.music'"
+          AAPT=$(ls -1 "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -n 1)
+          "$AAPT" dump badging "$APK" | grep -E "^(package:|application-label:|native-code:)"
+          "$AAPT" dump badging "$APK" | grep -q "package: name='com.apple.android.music'"
           mkdir -p release-artifacts
           cp "$APK" "release-artifacts/Jellify-${VERSION}-app-universal-release.apk"
           ls -lh release-artifacts/
@@ -78,24 +189,47 @@ jobs:
         run: |
           ASSET="release-artifacts/Jellify-${VERSION}-app-universal-release.apk"
           NOTES=$(cat <<EOF
-          Custom Jellify ${VERSION} Android universal release APK with \`applicationId\` spoofed to \`com.apple.android.music\` for the Xiaomi 18 Pro Max rear display whitelist.
+          Custom Jellify ${VERSION} Android universal release APK built from upstream [${UPSTREAM_TAG}](${UPSTREAM_URL}) with Xiaomi 18 Pro Max rear-display patches applied:
 
-          - **Package ID**: \`com.apple.android.music\`
+          - **Package ID**: \`com.apple.android.music\` (spoofed for Xiaomi rear display whitelist)
+          - **Rear Display Controls**: Preserves standard \`ACTION_SKIP_TO_PREVIOUS\` / \`ACTION_SKIP_TO_NEXT\` MediaSession actions and logical queue command availability
           - **App Name**: \`Jellify\`
           - **Version**: \`${VERSION}\`
-          - **Signing**: Debug keystore (uninstall official Apple Music first if present before installing)
+          - **Signing**: Debug keystore (uninstall official Apple Music first if present; upgrades cleanly over previous builds from this repo)
 
           ### Install
           1. Uninstall Apple Music if installed (\`adb shell pm uninstall -k --user 0 com.apple.android.music\`).
           2. Download and install \`Jellify-${VERSION}-app-universal-release.apk\`.
           EOF
           )
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "$ASSET" --clobber
+          if gh release view "$RELEASE_TAG" -R "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$ASSET" -R "${{ github.repository }}" --clobber
+            gh release edit "$RELEASE_TAG" -R "${{ github.repository }}" --notes "$NOTES"
           else
             gh release create "$RELEASE_TAG" "$ASSET" \
-              --target "$GITHUB_SHA" \
+              -R "${{ github.repository }}" \
+              --target main \
               --latest \
               --title "${VERSION} (Xiaomi Rear Display - Apple Music Spoof)" \
               --notes "$NOTES"
+          fi
+
+      - name: Notify via GitHub Issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Auto-build failed for upstream ${UPSTREAM_TAG}"
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          BODY="The automated Xiaomi universal APK build for upstream [${UPSTREAM_TAG}](${UPSTREAM_URL}) failed.
+
+          - Workflow run: ${RUN_URL}
+          - Target release tag: \`${RELEASE_TAG}\`
+
+          Upstream may have refactored \`android/app/build.gradle.kts\` or \`nitro-ui-player\`'s \`MediaSessionManager.kt\` / \`PlaybackService.kt\`. Check the run logs and update \`scripts/apply-xiaomi-patches.ts\` if needed."
+          EXISTING=$(gh issue list -R "${{ github.repository }}" --state open --search "\"${TITLE}\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" -R "${{ github.repository }}" --body "$BODY"
+          else
+            gh issue create -R "${{ github.repository }}" --title "$TITLE" --body "$BODY"
           fi
